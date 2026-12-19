@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PMC Ladder">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="PMC Ladder">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjAlIiByPSIxMjUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYTMyNDIiLz48c3RvcCBvZmZzZXQ9IjYyJSIgc3RvcC1jb2xvcj0iIzEyMTUxYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA4MGEwZCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYjAyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48IS0tINCy0LXRgNGC0LjQutCw0LvRjNC90YvQtSDRiNC40L3RiyDQu9Cw0LTQtNC10YDQsCAtLT48cGF0aCBkPSJNMTQwIDEwOCBWNDA0IiBzdHJva2Utd2lkdGg9IjM0Ii8+PHBhdGggZD0iTTM3MiAxMDggVjQwNCIgc3Ryb2tlLXdpZHRoPSIzNCIvPjwhLS0g0LLQtdGA0YXQvdGP0Y8g0L/QtdGA0LXQutC70LDQtNC40L3QsCAtLT48cGF0aCBkPSJNMTQwIDE2MCBIMzcyIiBzdHJva2Utd2lkdGg9IjMwIi8+PCEtLSDQvdC40LbQvdGP0Y8g0L/QtdGA0LXQutC70LDQtNC40L3QsCAtLT48cGF0aCBkPSJNMTQwIDM1MiBIMzcyIiBzdHJva2Utd2lkdGg9IjMwIi8+PCEtLSDRgdGA0LXQtNC90Y/RjyDQv9C10YDQtdC60LvQsNC00LjQvdCwINGBINGA0LDQt9GA0YvQstC+0Lwg0L/QvtC0INC60L7QvdGC0LDQutGCIC0tPjxwYXRoIGQ9Ik0xNDAgMjU2IEgyMTgiIHN0cm9rZS13aWR0aD0iMzQiLz48cGF0aCBkPSJNMjk0IDI1NiBIMzcyIiBzdHJva2Utd2lkdGg9IjM0Ii8+PC9nPjwhLS0g0L3QvtGA0LzQsNC70YzQvdC+INC+0YLQutGA0YvRgtGL0Lkg0LrQvtC90YLQsNC60YIgLS0+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMDIwIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMTggMjA4IFYzMDQiLz48cGF0aCBkPSJNMjk0IDIwOCBWMzA0Ii8+PC9nPjwvc3ZnPg==">
+<link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjAlIiByPSIxMjUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYTMyNDIiLz48c3RvcCBvZmZzZXQ9IjYyJSIgc3RvcC1jb2xvcj0iIzEyMTUxYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA4MGEwZCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYjAyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48IS0tINCy0LXRgNGC0LjQutCw0LvRjNC90YvQtSDRiNC40L3RiyDQu9Cw0LTQtNC10YDQsCAtLT48cGF0aCBkPSJNMTQwIDEwOCBWNDA0IiBzdHJva2Utd2lkdGg9IjM0Ii8+PHBhdGggZD0iTTM3MiAxMDggVjQwNCIgc3Ryb2tlLXdpZHRoPSIzNCIvPjwhLS0g0LLQtdGA0YXQvdGP0Y8g0L/QtdGA0LXQutC70LDQtNC40L3QsCAtLT48cGF0aCBkPSJNMTQwIDE2MCBIMzcyIiBzdHJva2Utd2lkdGg9IjMwIi8+PCEtLSDQvdC40LbQvdGP0Y8g0L/QtdGA0LXQutC70LDQtNC40L3QsCAtLT48cGF0aCBkPSJNMTQwIDM1MiBIMzcyIiBzdHJva2Utd2lkdGg9IjMwIi8+PCEtLSDRgdGA0LXQtNC90Y/RjyDQv9C10YDQtdC60LvQsNC00LjQvdCwINGBINGA0LDQt9GA0YvQstC+0Lwg0L/QvtC0INC60L7QvdGC0LDQutGCIC0tPjxwYXRoIGQ9Ik0xNDAgMjU2IEgyMTgiIHN0cm9rZS13aWR0aD0iMzQiLz48cGF0aCBkPSJNMjk0IDI1NiBIMzcyIiBzdHJva2Utd2lkdGg9IjM0Ii8+PC9nPjwhLS0g0L3QvtGA0LzQsNC70YzQvdC+INC+0YLQutGA0YvRgtGL0Lkg0LrQvtC90YLQsNC60YIgLS0+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMDIwIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMTggMjA4IFYzMDQiLz48cGF0aCBkPSJNMjk0IDIwOCBWMzA0Ii8+PC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>PMC Ladder — шпаргалка</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1d222b; --line:#2a303c;
+    --tx:#e8eaee; --mut:#9aa3b2; --dim:#6b7484;
+    --amber:#ffb020; --green:#35c46a; --red:#ff5d5d; --blue:#4aa3ff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--tx);
+    font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(15,17,21,.94);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:10px 14px 0;
+    padding-top:calc(10px + env(safe-area-inset-top));
+  }
+  h1{font-size:17px; margin:0 0 2px; letter-spacing:.2px; font-weight:700}
+  h1 span{color:var(--amber)}
+  .sub{font-size:12px; color:var(--dim); margin-bottom:9px}
+  .search{
+    width:100%; padding:11px 13px; border-radius:11px;
+    border:1px solid var(--line); background:var(--card);
+    color:var(--tx); font-size:16px; outline:none; margin-bottom:9px;
+  }
+  .search:focus{border-color:var(--amber)}
+  .search::placeholder{color:var(--dim)}
+  nav{
+    display:flex; gap:7px; overflow-x:auto; padding-bottom:10px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{
+    flex:0 0 auto; padding:7px 12px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--mut); text-decoration:none; font-size:13px; white-space:nowrap;
+  }
+  nav a:active{background:var(--card2); color:var(--tx)}
+  main{padding:14px 14px 60px; max-width:820px; margin:0 auto}
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:14px; margin-bottom:11px; overflow:hidden;
+  }
+  details>.card{margin-bottom:0}
+  summary{
+    list-style:none; cursor:pointer; padding:15px 16px;
+    display:flex; align-items:center; gap:10px; min-height:52px;
+    font-weight:650; font-size:16px; user-select:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"›"; margin-left:auto; color:var(--dim);
+    font-size:22px; line-height:1; transition:transform .18s; transform:rotate(90deg);
+  }
+  details[open] summary::after{transform:rotate(-90deg)}
+  .card>summary{padding:15px 16px}
+  .body{padding:0 16px 16px}
+  .body>:first-child{margin-top:0}
+  .body>*:last-child{margin-bottom:0}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:6px}
+  code,.c{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14.5px; background:#0b0d11; border:1px solid var(--line);
+    padding:2px 6px; border-radius:6px; color:var(--amber); white-space:nowrap;
+  }
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -16px 12px; padding:0 16px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--dim); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.6px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.017)}
+  td:first-child{white-space:normal}
+  td:first-child .c, td:first-child code{white-space:nowrap}
+  .g{color:var(--green)} .r{color:var(--red)} .b{color:var(--blue)} .m{color:var(--mut)}
+  .tag{
+    display:inline-block; font-size:11px; padding:1.5px 7px; border-radius:999px;
+    background:var(--card2); border:1px solid var(--line); color:var(--mut);
+    vertical-align:1px; margin-left:4px;
+  }
+  .note{
+    border-left:3px solid var(--amber); background:rgba(255,176,32,.07);
+    padding:10px 12px; border-radius:0 9px 9px 0; margin:0 0 12px; font-size:15px;
+  }
+  .warn{
+    border-left:3px solid var(--red); background:rgba(255,93,93,.08);
+    padding:10px 12px; border-radius:0 9px 9px 0; margin:0 0 12px; font-size:15px;
+  }
+  .ok{border-left:3px solid var(--green); background:rgba(53,196,106,.07);
+    padding:10px 12px; border-radius:0 9px 9px 0; margin:0 0 12px; font-size:15px}
+  .flow{font-size:15px; line-height:1.7; color:var(--mut)}
+  .flow b{color:var(--tx); font-weight:600}
+  .kbd{
+    display:inline-block; min-width:24px; text-align:center;
+    background:var(--card2); border:1px solid var(--line); border-bottom-width:2px;
+    border-radius:6px; padding:1px 7px; font-size:13.5px; color:var(--tx);
+    font-family:inherit;
+  }
+  footer{text-align:center; color:var(--dim); font-size:12px; padding:0 20px 30px; line-height:1.7}
+  .hidden{display:none !important}
+
+  /* Узкие экраны: таблицы должны влезать, а не обрезаться */
+  @media (max-width:430px){
+    main{padding:12px 11px 56px}
+    .body{padding:0 12px 15px}
+    .tblwrap{margin:0 -12px 11px; padding:0 12px}
+    table{table-layout:fixed; width:100%; font-size:13.5px}
+    th,td{padding:7px 6px; white-space:normal; hyphens:auto; -webkit-hyphens:auto}
+    th{font-size:10px; letter-spacing:.3px; hyphens:none}
+    td .c, td code{font-size:12.8px; padding:1px 3px; white-space:nowrap}
+    /* пропорции колонок под узкий экран */
+    #levels table td:first-child, #levels table th:first-child{width:21%}
+    #levels table td:last-child, #levels table th:last-child{width:25%}
+    #search table td:first-child, #search table th:first-child{width:31%}
+    #instr table td:first-child, #instr table th:first-child{width:29%}
+    #prm table td:first-child, #prm table th:first-child{width:29%}
+    #trouble table td:first-child, #trouble table th:first-child{width:36%}
+
+    /* таблица адресов: на узком экране — карточки, а не три колонки */
+    #addr table, #addr tbody, #addr tr, #addr td{display:block; width:auto !important}
+    #addr thead{display:none}
+    #addr tr{
+      padding:9px 0; border-bottom:1px solid var(--line);
+      background:none !important;
+    }
+    #addr tr:last-child{border-bottom:none; padding-bottom:2px}
+    #addr tr:first-child{padding-top:2px}
+    #addr td{
+      padding:0 !important; border:none !important;
+      display:inline-block; vertical-align:baseline;
+    }
+    #addr td:first-child{
+      margin-right:7px; min-width:0;
+    }
+    #addr td:nth-child(2){font-weight:600; margin-right:5px}
+    #addr td:nth-child(3){
+      display:block; margin-top:3px; padding-left:1px;
+      font-size:12.5px; color:var(--dim);
+    }
+    #addr td:nth-child(3)::before{content:"→ "; color:var(--amber); opacity:.65}
+    summary{padding:13px 13px; font-size:15.5px}
+    .card>summary{padding:13px 13px}
+    .note,.warn,.ok{padding:9px 11px; font-size:14.5px}
+    ul,ol{padding-left:17px}
+    body{font-size:16px}
+  }
+  @media (max-width:360px){
+    table{font-size:12.8px}
+    td,th{padding:6px 5px}
+    td .c, td code{font-size:11.9px; padding:1px 2px}
+    #addr table td:first-child, #addr table th:first-child{width:38px}
+  }
+
+  @media (prefers-color-scheme:light){
+    :root{--bg:#f7f8fa;--card:#fff;--card2:#eef1f5;--line:#dde2e9;--tx:#151a21;--mut:#5a6472;--dim:#8b95a4}
+    code,.c{background:#f1f4f8}
+    header{background:rgba(247,248,250,.94)}
+    .g{color:#15803d}.r{color:#c02626}.b{color:#1d6fd0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PMC Ladder <span>Fanuc</span></h1>
+  <div class="sub">карманная шпаргалка наладчика · офлайн</div>
+  <input class="search" id="q" type="search" inputmode="search" placeholder="Поиск: X, TMR, аварийный…" autocomplete="off">
+  <nav>
+    <a href="#open">Вход</a>
+    <a href="#addr">Адреса</a>
+    <a href="#levels">Уровни</a>
+    <a href="#search">Поиск</a>
+    <a href="#diag">Диагностика</a>
+    <a href="#prm">Параметры</a>
+    <a href="#instr">Инструкции</a>
+    <a href="#fnc">FNC</a>
+    <a href="#trouble">Неисправности</a>
+    <a href="#safe">Безопасность</a>
+  </nav>
+</header>
+
+<main>
+
+<details class="card" id="open" open>
+  <summary>Как открыть PMC на станке</summary>
+  <div class="body">
+    <p class="flow"><b>SYSTEM</b> → софт-клавиша <b>PMC</b> (иногда через <b>+</b> / расширение меню)</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Клавиша</th><th>Что внутри</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">PMCLAD</span></td><td>Ладдер-монитор: живая схема, поиск</td></tr>
+          <tr><td><span class="c">PMCDGN</span><br><span class="tag">PMC MAINTE</span></td><td>STATUS — состояния сигналов, TRACE — трассировка, ALARM, I/O Link</td></tr>
+          <tr><td><span class="c">PMCPRM</span></td><td>TIMER, COUNTER, KEEPRL, DATA — уставки</td></tr>
+          <tr><td><span class="c">PMCCNF</span></td><td>Конфигурация: адреса, I/O, параметры PMC</td></tr>
+          <tr><td><span class="c">EDIT</span> / <span class="c">RUN</span></td><td>Правка ладдера и запуск/останов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="m" style="font-size:14px">На 0i-D/F меню называется <span class="c">PMC MAINTE</span> / <span class="c">LADDER</span> / <span class="c">CONFIG</span>.</p>
+    <div class="note">MDI в режим не важен — PMC доступен и в AUTO. Но правка ладдера — только при остановленном станке.</div>
+  </div>
+</details>
+
+<details class="card" id="addr">
+  <summary>Карта адресов</summary>
+  <div class="body">
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Адрес</th><th>Что это</th><th>Направление</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">X</span></td><td>Сигналы от станка в PMC</td><td>механика → PMC</td></tr>
+          <tr><td><span class="c">Y</span></td><td>Выходы PMC на станок</td><td>PMC → механика</td></tr>
+          <tr><td><span class="c">F</span></td><td>Сигналы от CNC в PMC</td><td>CNC → PMC</td></tr>
+          <tr><td><span class="c">G</span></td><td>Сигналы PMC в CNC</td><td>PMC → CNC</td></tr>
+          <tr><td><span class="c">R</span></td><td>Внутренние реле</td><td>сбрасываются при выключении</td></tr>
+          <tr><td><span class="c">E</span></td><td>Расширенные реле</td><td>опция, может быть энергонезависимой</td></tr>
+          <tr><td><span class="c">A</span></td><td>Сообщения на экран, данные</td><td>чтение/запись</td></tr>
+          <tr><td><span class="c">T</span></td><td>Таймеры (уставка + текущее)</td><td>T0… — переменные, T9000… — 1 мс</td></tr>
+          <tr><td><span class="c">C</span></td><td>Счётчики</td><td>C0… — переменные, C5000… — фиксированные</td></tr>
+          <tr><td><span class="c">K</span></td><td>Keep relay — энергонезависимые</td><td>уставки станкостроителя</td></tr>
+          <tr><td><span class="c">D</span></td><td>Таблица данных</td><td>энергонезависимая</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Бит пишется через точку: <span class="c">X8.4</span>, <span class="c">G7.1</span>, <span class="c">R100.2</span>. Байт — без бита: <span class="c">X127</span>.</p>
+    <div class="warn"><b>K900–K999</b> — системная зона, менять нельзя. Пользовательские K — это чаще всего опции станка (наличие гидравлики, тип магазина, для каких осей). Значения берутся из руководства станкостроителя, не угадываются.</div>
+  </div>
+</details>
+
+<details class="card" id="levels">
+  <summary>Три уровня ладдера</summary>
+  <div class="body">
+    <p>Ладдер — не один сплошной цикл, а три части. Их важность для диагностики огромна.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Уровень</th><th>Когда выполняется</th><th>Чем закрыт</th></tr></thead>
+        <tbody>
+          <tr><td>1-й</td><td>каждые 8 мс (параметр может дать 1/2/4 мс)</td><td><span class="c">END1</span> / SUB1</td></tr>
+          <tr><td>2-й</td><td>сразу после 1-го, частями по блокам</td><td><span class="c">END2</span> / SUB2</td></tr>
+          <tr><td>3-й</td><td>в свободное время PMC</td><td><span class="c">END3</span> / SUB48</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Ключевой нюанс.</b> 1-й уровень читает входы напрямую, 2-й — из синхронизированной копии. Один и тот же <span class="c">X</span> во 2-м уровне может отставать на цикл. Если сигнал «дребезжит» или ловится только в 1-м уровне — это не глюк, это архитектура.</div>
+    <p>Поэтому: аварийный стоп, концевые, блокировки — в 1-м уровне. Логика магазина, смазки, вспомогательных механизмов — во 2-м.</p>
+  </div>
+</details>
+
+<details class="card" id="search">
+  <summary>Поиск в ладдере</summary>
+  <div class="body">
+    <p>В <span class="c">PMCLAD</span> наберите адрес и нажмите нужную софт-клавишу:</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Клавиша</th><th>Ищет</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">SRCH</span></td><td>контакт сигнала (где он используется)</td></tr>
+          <tr><td><span class="c">W-SRCH</span></td><td>катушку — где сигнал <b>выдаётся</b></td></tr>
+          <tr><td><span class="c">N-SRCH</span></td><td>по номеру строки / сети</td></tr>
+          <tr><td><span class="c">F-SRCH</span></td><td>по функциональной инструкции: номер или имя</td></tr>
+          <tr><td><span class="c">TOP</span> / <span class="c">BOTTOM</span></td><td>в начало / в конец</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ok">Порядок разбора сигнала: сначала <b>W-SRCH</b> — нашли, кто его формирует. Потом смотрим условия этой катушки. Не наоборот.</div>
+    <p class="m" style="font-size:14.5px">Листать: стрелки + PAGe. На мониторе ON-цепь подсвечивается — видно, где логика «дошла» и где оборвалась.</p>
+  </div>
+</details>
+
+<details class="card" id="diag">
+  <summary>Диагностика сигналов</summary>
+  <div class="body">
+    <p><span class="c">PMCDGN</span> → <span class="c">STATUS</span>: наберите адрес (<span class="c">X8.4</span>) и <span class="c">SEARCH</span> — видите состояние бита в реальном времени.</p>
+    <ul>
+      <li><b>STATUS</b> — текущее состояние, 8 бит строкой</li>
+      <li><b>TRACE</b> — запись изменений нескольких сигналов во времени. Главный инструмент для плавающих отказов: ставите 8 сигналов, ждёте сбой, смотрите, кто первым упал</li>
+      <li><b>ALARM</b> — сообщения PMC и их код</li>
+      <li><b>I/OLNK</b> — жива ли связь с модулями ввода-вывода, адреса узлов</li>
+    </ul>
+    <div class="note">TRACE незаменим, когда станок встаёт «раз в час на секунду». Смотрите не на следствие (не поехал), а на первый сигнал, который изменился.</div>
+    <p class="m" style="font-size:14.5px">Принудительная выдача (<span class="c">FORCE</span>) — только при остановленном станке и с головой. См. раздел «Безопасность».</p>
+  </div>
+</details>
+
+<details class="card" id="prm">
+  <summary>Уставки: таймеры, счётчики, K</summary>
+  <div class="body">
+    <p><span class="c">PMCPRM</span> — здесь меняются значения, которые задают поведение станка.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Раздел</th><th>Что правится</th><th>Типичное применение</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">TIMER</span></td><td>уставка времени, база отсчёта</td><td>задержка разжима, пауза смазки</td></tr>
+          <tr><td><span class="c">COUNTER</span></td><td>предустановка счётчика</td><td>счётчик деталей, ресурс инструмента</td></tr>
+          <tr><td><span class="c">KEEPRL</span></td><td>биты K</td><td>опции станка, режимы</td></tr>
+          <tr><td><span class="c">DATA</span></td><td>таблица D</td><td>массивы, коррекции</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">Уставку таймера меняли «на глазок» — и забыли? Это самая частая причина «станок стал работать иначе после ремонта». Перед правкой запишите исходное значение.</div>
+  </div>
+</details>
+
+<details class="card" id="instr">
+  <summary>Базовые инструкции</summary>
+  <div class="body">
+    <p>Одна строка ладдера = контакты + катушка. Читается слева направо.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Инстр.</th><th>Смысл</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">LD</span> / <span class="c">LDI</span></td><td>начало цепи: нормально открытый / закрытый</td></tr>
+          <tr><td><span class="c">AND</span> / <span class="c">ANDI</span></td><td>последовательно: и / и не</td></tr>
+          <tr><td><span class="c">OR</span> / <span class="c">ORI</span></td><td>параллельно: или / или не</td></tr>
+          <tr><td><span class="c">ANB</span> / <span class="c">ORB</span></td><td>склейка блоков</td></tr>
+          <tr><td><span class="c">NOT</span></td><td>инверсия</td></tr>
+          <tr><td><span class="c">OUT</span> / <span class="c">OUTN</span></td><td>катушка / инверсная катушка</td></tr>
+          <tr><td><span class="c">SET</span> / <span class="c">RST</span></td><td>защёлка: включить / снять</td></tr>
+          <tr><td><span class="c">KEEP</span></td><td>защёлка с двумя входами S и R</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Как читать на экране:</b> <span class="c">—| |—</span> нормально открытый, <span class="c">—|/|—</span> нормально закрытый, <span class="c">—( )—</span> катушка, <span class="c">—(S)—</span> set, <span class="c">—(R)—</span> reset.</p>
+    <div class="note">Ищите ошибку в логике — смотрите на <b>последний</b> элемент цепи: катушка есть, а условий нет? Значит условие «не выполняется» выше по цепи.</div>
+  </div>
+</details>
+
+<details class="card" id="fnc">
+  <summary>Функциональные инструкции (SUB)</summary>
+  <div class="body">
+    <p>В ладдере выглядят как <span class="c">SUB 3 TMR</span>. Номер — это и есть адрес инструкции.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>SUB</th><th>Имя</th><th>Для чего</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c">1</span></td><td>END1</td><td>конец 1-го уровня</td></tr>
+          <tr><td><span class="c">2</span></td><td>END2</td><td>конец 2-го уровня</td></tr>
+          <tr><td><span class="c">48</span></td><td>END3</td><td>конец 3-го уровня</td></tr>
+          <tr><td><span class="c">3</span></td><td>TMR</td><td>таймер с уставкой</td></tr>
+          <tr><td><span class="c">24</span></td><td>TMRB</td><td>таймер фиксированный</td></tr>
+          <tr><td><span class="c">5</span></td><td>CTR</td><td>счётчик</td></tr>
+          <tr><td><span class="c">4</span></td><td>DEC</td><td>дешифратор BCD</td></tr>
+          <tr><td><span class="c">25</span></td><td>DECB</td><td>дешифратор двоичный</td></tr>
+          <tr><td><span class="c">7</span></td><td>COD</td><td>преобразование кода</td></tr>
+          <tr><td><span class="c">6</span></td><td>ROT</td><td>поворот (поиск инструмента)</td></tr>
+          <tr><td><span class="c">8</span></td><td>MOVE</td><td>пересылка данных</td></tr>
+          <tr><td><span class="c">15</span></td><td>COMP</td><td>сравнение</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Нумерация SUB зависит от серии PMC (SA1 / SB5–SB7 / 0i-F). Перед правкой сверьтесь с руководством по PMC <b>вашей</b> модели — не по памяти.</div>
+  </div>
+</details>
+
+<details class="card" id="trouble">
+  <summary>Симптом → куда смотреть</summary>
+  <div class="body">
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Симптом</th><th>Первое действие</th></tr></thead>
+        <tbody>
+          <tr><td>Кнопка не реагирует</td><td><span class="c">PMCDGN STATUS</span> → бит <span class="c">X</span>. Не меняется — проблема в проводке/датчике, не в ладдере</td></tr>
+          <tr><td>Вход есть, механизм молчит</td><td><span class="c">W-SRCH</span> по выходу <span class="c">Y</span> → смотрим условия катушки</td></tr>
+          <tr><td>CNC не видит команду</td><td>проверить <span class="c">G</span>-сигнал в STATUS и блокировки (interlock)</td></tr>
+          <tr><td>Станок встал, авария без текста</td><td><span class="c">PMCDGN ALARM</span>, затем TRACE на ключевых сигналах</td></tr>
+          <tr><td>Плавающий отказ</td><td><span class="c">TRACE</span> на 8 сигналов, ждать повтор</td></tr>
+          <tr><td>Часть входов «мертва» разом</td><td><span class="c">I/OLNK</span> — связь с модулем ввода-вывода</td></tr>
+          <tr><td>После ремонта работает иначе</td><td>сверить <span class="c">KEEPRL</span> и уставки таймеров с исходными</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="m" style="font-size:14.5px">Типовые адреса (0i, проверяйте по распечатке ладдера своего станка): <span class="c">X8.4</span> — аварийный стоп, <span class="c">G8.4</span> — стоп в CNC, <span class="c">G7.1</span> — блокировка старта, <span class="c">F1.1</span> — сброс.</p>
+  </div>
+</details>
+
+<details class="card" id="safe">
+  <summary>Безопасность и бэкап</summary>
+  <div class="body">
+    <ul>
+      <li><b>FORCE на Y</b> — только при остановленном станке и снятой нагрузке. Принудительный выход двигает механизм.</li>
+      <li><b>Правка ладдера</b> — при остановленном станке, при снятом давлении/напряжении на исполнительных механизмах.</li>
+      <li><b>Перед любой правкой</b> — сохранить PMC на карту памяти: <span class="c">PMC</span> → <span class="c">I/O</span> → вывод на карту/USB. Это ваш откат.</li>
+      <li><b>После правки</b> — пройтись по блокировкам: аварийный стоп, двери, концевые. Сломанная блокировка не проявляется, пока не понадобится.</li>
+      <li>Никогда не правьте K900–K999 и системные адреса.</li>
+    </ul>
+    <div class="warn">Записал изменение — запишите, что и зачем. Через полгода вы не вспомните, а станок будет вести себя иначе.</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary>Что уточнить в мануале станка</summary>
+  <div class="body">
+    <p>Ладдер уникален для каждой модели. Универсальны только адресные буквы и инструкции. Всегда уточняйте:</p>
+    <ul>
+      <li>распечатку ладдера и таблицу адресов конкретного станка;</li>
+      <li>значения K (опции) и их расшифровку;</li>
+      <li>уставки таймеров и счётчиков «как с завода»;</li>
+      <li>назначение X/Y для вашей механики;</li>
+      <li>серию PMC — от неё зависят номера SUB и объём памяти.</li>
+    </ul>
+    <p class="m" style="font-size:14.5px">Официальные руководства: PMC Programming Manual и Ladder Language Programming Manual для вашей серии (0i / 30i / 31i).</p>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  Шпаргалка по PMC-ладдеру FANUC · рабочая версия<br>
+  Универсальные принципы верны для всех серий; адреса и уставки — только из документации станка.
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('details.card'));
+
+  function apply(){
+    var v = q.value.trim().toLowerCase();
+    cards.forEach(function(card){
+      if(!v){ card.classList.remove('hidden'); return; }
+      var rows = card.querySelectorAll('tbody tr');
+      var rowHit = false;
+      if(rows.length){
+        Array.prototype.forEach.call(rows, function(tr){
+          var hit = tr.textContent.toLowerCase().indexOf(v) !== -1;
+          tr.style.display = hit ? '' : 'none';
+          if(hit) rowHit = true;
+        });
+      }
+      var textHit = card.textContent.toLowerCase().indexOf(v) !== -1;
+      var show = rowHit || textHit;
+      card.classList.toggle('hidden', !show);
+      if(show && v) card.open = true;
+      if(!v && rows.length){
+        Array.prototype.forEach.call(rows, function(tr){ tr.style.display = ''; });
+      }
+    });
+  }
+
+  q.addEventListener('input', apply);
+
+  // тап по <code> — копирует адрес
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    if(el && el.tagName === 'CODE'){
+      var t = el.textContent.trim();
+      if(navigator.clipboard && t){
+        navigator.clipboard.writeText(t).then(function(){
+          var old = el.textContent;
+          el.textContent = 'скопировано';
+          setTimeout(function(){ el.textContent = old; }, 700);
+        }).catch(function(){});
+      }
+    }
+  });
+
+  // якоря — открыть нужную карточку
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var id = a.getAttribute('href').slice(1);
+      var t = document.getElementById(id);
+      if(t && t.tagName === 'DETAILS'){ t.open = true; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
